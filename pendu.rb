@@ -1,11 +1,23 @@
 max_erreurs = 12
 erreur = 0
 
-nom = "chat".downcase
-puts "le mot #{nom} contient #{nom.length}"
+nom = "banana".downcase
+#puts "le mot #{nom} contient #{nom.length}"
+#print "_" for i in range(nom.length)
+lettres_trouvees = []
 lettres_jouees = []
+gagne = false
 
 while erreur < max_erreurs
+  mot_masque = nom.chars.map do |lettre|
+    if lettres_trouvees.include?(lettre)
+      lettre
+    else
+      "_"
+    end
+  end
+  puts mot_masque.join(" ")
+  
   puts "le nombre d'erreurs que vous aviez faite est de #{erreur}/12"
   print "Entrez une lettre "
   lettre = gets.chomp.downcase.strip
@@ -19,12 +31,23 @@ while erreur < max_erreurs
   elsif nom.include?(lettre)
     puts "Oui la lettre est bien presente"
     lettres_jouees << lettre
-    
+    lettres_trouvees << lettre
+
+    if lettres_trouvees.length == nom.chars.uniq.length
+      puts "Félicitations vous avez trouvé le mot #{nom}"
+      gagne = true
+      break
+    end
+
   else 
     puts "La lettre n'existe pas"
     lettres_jouees << lettre
     erreur += 1
   end
 end
+if !gagne
+  puts "Vous avez perdu le mot était #{nom}"
+end
 puts "le nombre de lettre jouées est de #{lettres_jouees.length}"
 puts lettres_jouees.inspect
+puts lettres_trouvees.inspect
