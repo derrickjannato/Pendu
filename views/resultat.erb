@@ -1,0 +1,10 @@
+<h1><%= @resultat == "gagne" ? "Gagné !" : "Perdu !" %></h1>
+<div class="resultat">
+  <div class="cube-conteneur"><%= Cube.svg(@erreurs) %></div>
+  <div class="resultat-info">
+    <p class="mot-revele">Le mot était : <strong><%= @nom %></strong></p>
+    <p>Erreurs : <%= @erreurs %> / 12</p>
+    <p class="resultat-message <%= @resultat %>"><%= @resultat == "gagne" ? "Bravo, tu as sauvé le cube !" : "Le cube est complet, tu as perdu." %></p>
+    <div class="actions"><a href="/" class="bouton">Rejouer</a><a href="/stats" class="bouton bouton-secondaire">Statistiques</a></div>
+  </div>
+</div>

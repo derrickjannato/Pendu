@@ -1,0 +1,33 @@
+<h1>Niveau <%= niveaux[@partie.niveau][:nom] %></h1>
+<div class="grille-jeu">
+  <div class="cube-conteneur">
+    <%= Cube.svg(@partie.erreurs) %>
+    <p class="compteur"><%= @partie.erreurs %> / <%= @partie.max_erreurs %> erreurs</p>
+  </div>
+  <div class="jeu-info">
+    <p class="mot-masque" aria-label="Mot à deviner"><%= @partie.mot_masque %></p>
+    <% if session[:dernier_statut] %>
+      <p class="message <%= session[:dernier_statut] %>" aria-live="polite">
+        <% if ["trouve", "gagne"].include?(session[:dernier_statut]) %>
+          Bien joué ! La lettre <strong><%= Rack::Utils.escape_html(session[:derniere_lettre]) %></strong> est dans le mot.
+        <% elsif ["rate", "perdu"].include?(session[:dernier_statut]) %>
+          Raté ! La lettre <strong><%= Rack::Utils.escape_html(session[:derniere_lettre]) %></strong> n'est pas dans le mot.
+        <% elsif session[:dernier_statut] == "deja_joue" %>
+          Tu as déjà joué cette lettre.
+        <% elsif session[:dernier_statut] == "invalide" %>
+          Saisie invalide.
+        <% end %>
+      </p>
+    <% end %>
+    <div class="clavier" aria-label="Clavier des lettres">
+      <% ("a".."z").each do |lettre| %>
+        <% jouee = @partie.lettres_jouees.include?(lettre); trouvee = @partie.lettres_trouvees.include?(lettre) %>
+        <form action="/jouer" method="post" class="touche-form">
+          <input type="hidden" name="lettre" value="<%= lettre %>">
+          <button type="submit" class="touche <%= 'touche-trouvee' if trouvee %> <%= 'touche-ratee' if jouee && !trouvee %>" <%= "disabled" if jouee %>><%= lettre.upcase %></button>
+        </form>
+      <% end %>
+    </div>
+    <p class="abandon"><a href="/">Abandonner</a></p>
+  </div>
+</div>
