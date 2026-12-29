@@ -49,3 +49,7 @@ bundle install
 ruby app.rb            # web version: http://127.0.0.1:4567
 ruby pendu_terminal.rb # terminal version
 ruby test/partie_test.rb
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
