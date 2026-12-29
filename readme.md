@@ -38,16 +38,16 @@ Built With: **Ruby** (Sinatra for the web version)
 Created By: **Derrick Jannato**
 
 ---
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
 
 ## How to run
 
 The game itself is in French. Each wrong guess draws one of the 12 edges of
 a cube.
 
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
-![alt text](image-3.png)
 
 ```bash
 bundle install
