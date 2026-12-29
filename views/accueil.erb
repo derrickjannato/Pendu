@@ -1,11 +1,19 @@
-<h1>Le Pendu</h1>
-<p class="sous-titre">Devine le mot avant que le cube ne soit complet (12 erreurs).</p>
-<form action="/choisir" method="post" class="formulaire-niveaux">
-  <% niveaux.each do |code, niveau| %>
-    <button type="submit" name="niveau" value="<%= code %>" class="bouton-niveau">
-      <span class="niveau-nom"><%= niveau[:nom] %></span>
-      <span class="niveau-detail"><%= niveau[:mots].length %> mots</span>
-    </button>
-  <% end %>
-</form>
-<p class="lien-stats"><a href="/stats">Voir les statistiques</a></p>
+<h1>🔺 Pendu · le cube</h1>
+<p>Découvre le mot caché avant que les 12 arêtes du cube ne soient dessinées.</p>
+
+<div class="card">
+  <form action="/choisir" method="post">
+    <div class="niveaux">
+      <% niveaux.each do |code, niveau| %>
+        <button type="submit" name="niveau" value="<%= code %>">
+          <%= niveau[:nom] %>
+          <br><small><%= niveau[:mots].length %> mots</small>
+        </button>
+      <% end %>
+    </div>
+  </form>
+</div>
+
+<nav>
+  <a href="/stats">Voir les statistiques</a>
+</nav>

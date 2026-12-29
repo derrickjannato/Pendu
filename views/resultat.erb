@@ -1,10 +1,20 @@
-<h1><%= @resultat == "gagne" ? "Gagné !" : "Perdu !" %></h1>
-<div class="resultat">
-  <div class="cube-conteneur"><%= Cube.svg(@erreurs) %></div>
-  <div class="resultat-info">
-    <p class="mot-revele">Le mot était : <strong><%= @nom %></strong></p>
-    <p>Erreurs : <%= @erreurs %> / 12</p>
-    <p class="resultat-message <%= @resultat %>"><%= @resultat == "gagne" ? "Bravo, tu as sauvé le cube !" : "Le cube est complet, tu as perdu." %></p>
-    <div class="actions"><a href="/" class="bouton">Rejouer</a><a href="/stats" class="bouton bouton-secondaire">Statistiques</a></div>
-  </div>
+<h1>Partie terminée</h1>
+
+<div class="card" style="text-align:center">
+  <% if @resultat == "gagne" %>
+    <p class="big gagne">🎉 Gagné !</p>
+  <% else %>
+    <p class="big perdu">💥 Perdu</p>
+  <% end %>
+
+  <p>Le mot était : <strong class="mot" style="font-size:1.4rem;letter-spacing:.2rem;display:block;margin:12px 0"><%= @nom %></strong></p>
+  <p class="meta">
+    Niveau : <strong><%= niveaux.dig(@niveau, :nom) || @niveau %></strong> ·
+    Erreurs : <strong><%= @erreurs %></strong> / <%= MAX_ERREURS %>
+  </p>
 </div>
+
+<nav>
+  <a href="/">Rejouer</a>
+  <a href="/stats">Statistiques</a>
+</nav>

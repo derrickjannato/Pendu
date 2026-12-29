@@ -1,33 +1,38 @@
-<h1>Niveau <%= niveaux[@partie.niveau][:nom] %></h1>
-<div class="grille-jeu">
-  <div class="cube-conteneur">
-    <%= Cube.svg(@partie.erreurs) %>
-    <p class="compteur"><%= @partie.erreurs %> / <%= @partie.max_erreurs %> erreurs</p>
-  </div>
-  <div class="jeu-info">
-    <p class="mot-masque" aria-label="Mot à deviner"><%= @partie.mot_masque %></p>
-    <% if session[:dernier_statut] %>
-      <p class="message <%= session[:dernier_statut] %>" aria-live="polite">
-        <% if ["trouve", "gagne"].include?(session[:dernier_statut]) %>
-          Bien joué ! La lettre <strong><%= Rack::Utils.escape_html(session[:derniere_lettre]) %></strong> est dans le mot.
-        <% elsif ["rate", "perdu"].include?(session[:dernier_statut]) %>
-          Raté ! La lettre <strong><%= Rack::Utils.escape_html(session[:derniere_lettre]) %></strong> n'est pas dans le mot.
-        <% elsif session[:dernier_statut] == "deja_joue" %>
-          Tu as déjà joué cette lettre.
-        <% elsif session[:dernier_statut] == "invalide" %>
-          Saisie invalide.
-        <% end %>
-      </p>
+<h1>Niveau : <%= niveaux[session[:niveau]][:nom] %></h1>
+
+<div class="card">
+  <%= Cube.svg(@partie.erreurs) %>
+
+  <p class="mot"><%= @partie.mot_masque %></p>
+  <p class="meta">
+    Erreurs : <strong><%= @partie.erreurs %></strong> / <%= @partie.max_erreurs %>
+  </p>
+
+  <% if session[:dernier_statut] %>
+    <% st = session[:dernier_statut] %>
+    <% if st == "trouve" %>
+      <p class="msg ok">Bien joué, « <%= session[:derniere_lettre] %> » est dans le mot.</p>
+    <% elsif st == "gagne" %>
+      <p class="msg ok">Bravo ! Tu as trouvé le mot.</p>
+    <% elsif st == "rate" %>
+      <p class="msg ko">Raté, « <%= session[:derniere_lettre] %> » n'est pas dans le mot.</p>
+    <% elsif st == "perdu" %>
+      <p class="msg ko">Perdu… Le cube est complet.</p>
+    <% elsif st == "deja_joue" %>
+      <p class="msg warn">Tu as déjà joué « <%= session[:derniere_lettre] %> ».</p>
+    <% elsif st == "invalide" %>
+      <p class="msg warn">Saisie invalide. Entre une seule lettre (A–Z).</p>
     <% end %>
-    <div class="clavier" aria-label="Clavier des lettres">
-      <% ("a".."z").each do |lettre| %>
-        <% jouee = @partie.lettres_jouees.include?(lettre); trouvee = @partie.lettres_trouvees.include?(lettre) %>
-        <form action="/jouer" method="post" class="touche-form">
-          <input type="hidden" name="lettre" value="<%= lettre %>">
-          <button type="submit" class="touche <%= 'touche-trouvee' if trouvee %> <%= 'touche-ratee' if jouee && !trouvee %>" <%= "disabled" if jouee %>><%= lettre.upcase %></button>
-        </form>
-      <% end %>
-    </div>
-    <p class="abandon"><a href="/">Abandonner</a></p>
-  </div>
+  <% end %>
+
+  <form class="jouer" action="/jouer" method="post" autocomplete="off">
+    <input type="text" name="lettre" maxlength="1" required autofocus
+           pattern="[A-Za-zÀ-ÿ]" aria-label="Lettre à jouer">
+    <button type="submit">Jouer</button>
+  </form>
 </div>
+
+<nav>
+  <a href="/">Nouvelle partie</a>
+  <a href="/stats">Statistiques</a>
+</nav>

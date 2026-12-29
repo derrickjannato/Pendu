@@ -1,16 +1,6 @@
 # Version autonome en terminal : ruby pendu_terminal.rb
-MAX_ERREURS = 12
-NIVEAUX = {
-  "1" => { nom: "Facile", mots: %w[chat lune pain arbre table porte fête café] },
-  "2" => { nom: "Moyen", mots: %w[banane maison jardin cuisine fenêtre éléphant garçon] },
-  "3" => { nom: "Difficile", mots: %w[ordinateur chocolat montagne crocodile architecture développeur encyclopédie] }
-}.freeze
-
-def normaliser(texte) = texte.to_s.downcase.unicode_normalize(:nfd).gsub(/\p{Mn}/, "")
-
-def mot_masque(nom, lettres_trouvees)
-  nom.chars.map { |lettre| lettres_trouvees.include?(normaliser(lettre)) ? lettre : "_" }.join(" ")
-end
+require_relative "partie"
+require_relative "mots"
 
 def dessiner_cube(erreurs)
   grille = Array.new(9) { Array.new(10, " ") }
@@ -30,39 +20,24 @@ def dessiner_cube(erreurs)
   grille.map(&:join).join("\n")
 end
 
-def jouer(nom)
-  nom_normalise = normaliser(nom)
-  erreurs = 0
-  trouvees = []
-  jouees = []
-  until erreurs >= MAX_ERREURS || trouvees.uniq.length == nom_normalise.chars.uniq.length
-    puts "\n#{dessiner_cube(erreurs)}\n#{mot_masque(nom, trouvees)}"
-    puts "Erreurs : #{erreurs}/#{MAX_ERREURS}"
+def jouer(nom, niveau)
+  partie = Partie.new(nom, niveau: niveau, max_erreurs: MAX_ERREURS)
+  until partie.terminee?
+    puts "\n#{dessiner_cube(partie.erreurs)}\n#{partie.mot_masque}"
+    puts "Erreurs : #{partie.erreurs}/#{MAX_ERREURS}"
     print "Entre une lettre (ou q pour quitter) : "
     entree = gets
-    return if entree.nil?
-    lettre = normaliser(entree.strip)
-    return if lettre == "q"
-    unless lettre.match?(/\A[a-z]\z/)
-      puts "Saisie invalide."
-      next
-    end
-    if jouees.include?(lettre)
-      puts "Tu as déjà joué cette lettre."
-      next
-    end
-    jouees << lettre
-    if nom_normalise.include?(lettre)
-      trouvees << lettre
-      puts "Bien joué, cette lettre est dans le mot."
-    else
-      erreurs += 1
-      puts "Raté, cette lettre n'est pas dans le mot."
+    return if entree.nil? || Partie.normaliser(entree.strip) == "q"
+
+    case partie.jouer_lettre(entree)
+    when :invalide then puts "Saisie invalide."
+    when :deja_joue then puts "Tu as déjà joué cette lettre."
+    when :trouve, :gagne then puts "Bien joué, cette lettre est dans le mot."
+    else puts "Raté, cette lettre n'est pas dans le mot."
     end
   end
-  gagne = trouvees.uniq.length == nom_normalise.chars.uniq.length
-  puts "\n#{dessiner_cube(erreurs)}"
-  puts gagne ? "Bravo ! Le mot était : #{nom}" : "Perdu ! Le mot était : #{nom}"
+  puts "\n#{dessiner_cube(partie.erreurs)}"
+  puts partie.gagne? ? "Bravo ! Le mot était : #{nom}" : "Perdu ! Le mot était : #{nom}"
 end
 
 if $PROGRAM_NAME == __FILE__
@@ -71,7 +46,7 @@ if $PROGRAM_NAME == __FILE__
   print "Ton choix : "
   choix = gets&.strip
   if NIVEAUX.key?(choix)
-    jouer(NIVEAUX[choix][:mots].sample)
+    jouer(NIVEAUX[choix][:mots].sample, choix)
   else
     warn "Niveau invalide."
     exit 1

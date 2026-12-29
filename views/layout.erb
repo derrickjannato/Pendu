@@ -1,10 +1,54 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Pendu</title>
-  <link rel="stylesheet" href="/style.css">
+  <title>Pendu · <%= @titre || "Cube" %></title>
+  <style>
+    :root { --fg:#222; --muted:#666; --bg:#fafafa; --ok:#2a7; --ko:#c33; --warn:#c80; --line:#333; --ghost:#e5e5e5; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0;
+           background: var(--bg); color: var(--fg); line-height: 1.5; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.6rem; margin: 0 0 16px; }
+    a { color: inherit; }
+    nav { display: flex; gap: 16px; margin-top: 24px; font-size: .95rem; }
+    nav a { text-decoration: none; border-bottom: 1px solid var(--muted); }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 12px;
+            padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .cube { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+    .arete { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .arete-visible { stroke: var(--line); }
+    .arete-nouvelle { stroke: var(--ko); stroke-width: 8; }
+    .arete-cachee { stroke: var(--ghost); }
+    .mot { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 2rem;
+           letter-spacing: .5rem; text-align: center; margin: 20px 0; }
+    .meta { text-align: center; color: var(--muted); font-size: .95rem; }
+    form.jouer { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+    form.jouer input { font-size: 1.4rem; text-align: center; width: 3.5rem;
+                       padding: 6px; border: 1px solid #ccc; border-radius: 8px;
+                       text-transform: uppercase; }
+    button { font-size: 1rem; padding: 8px 16px; border: 0; border-radius: 8px;
+             background: var(--fg); color: #fff; cursor: pointer; }
+    button:hover { opacity: .85; }
+    .niveaux { display: grid; gap: 10px; margin-top: 12px; }
+    .niveaux button { width: 100%; padding: 12px; text-align: left; }
+    .niveaux small { opacity: .75; font-weight: 400; }
+    .msg { padding: 10px 14px; border-radius: 8px; margin-top: 16px; text-align: center; }
+    .msg.ok   { background: #e6f6ee; color: var(--ok); }
+    .msg.ko   { background: #fdecec; color: var(--ko); }
+    .msg.warn { background: #fff5e0; color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #eee; text-align: left; font-size: .95rem; }
+    th { color: var(--muted); font-weight: 600; }
+    .big { font-size: 2rem; font-weight: 700; }
+    .gagne { color: var(--ok); }
+    .perdu { color: var(--ko); }
+  </style>
 </head>
-<body><main class="conteneur"><%= yield %></main></body>
+<body>
+  <main>
+    <%= yield %>
+  </main>
+</body>
 </html>

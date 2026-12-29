@@ -1,16 +1,47 @@
 <h1>Statistiques</h1>
-<div class="stats-resume">
-  <div class="stat"><span class="stat-nombre"><%= @total %></span><span class="stat-label">Parties</span></div>
-  <div class="stat"><span class="stat-nombre"><%= @victoires %></span><span class="stat-label">Victoires</span></div>
-  <div class="stat"><span class="stat-nombre"><%= @defaites %></span><span class="stat-label">Défaites</span></div>
-  <div class="stat"><span class="stat-nombre"><%= @taux %>%</span><span class="stat-label">Taux de victoire</span></div>
+
+<div class="card">
+  <p class="big"><%= @taux %>%</p>
+  <p class="meta">de victoires sur <%= @total %> partie<%= @total > 1 ? "s" : "" %></p>
+
+  <table>
+    <tr><th>Victoires</th><td><%= @victoires %></td></tr>
+    <tr><th>Défaites</th><td><%= @defaites %></td></tr>
+  </table>
+
+  <% if @par_niveau.any? %>
+    <h2 style="font-size:1.1rem;margin-top:20px">Par niveau</h2>
+    <table>
+      <tr><th>Niveau</th><th>Parties</th></tr>
+      <% @par_niveau.each do |code, n| %>
+        <tr>
+          <td><%= niveaux.dig(code, :nom) || code %></td>
+          <td><%= n %></td>
+        </tr>
+      <% end %>
+    </table>
+  <% end %>
+
+  <% if @scores.any? %>
+    <h2 style="font-size:1.1rem;margin-top:20px">Historique</h2>
+    <table>
+      <tr><th>Date</th><th>Mot</th><th>Niveau</th><th>Résultat</th></tr>
+      <% @scores.reverse_each do |s| %>
+        <tr>
+          <td><%= s[:date] %></td>
+          <td><%= s[:mot] %></td>
+          <td><%= niveaux.dig(s[:niveau], :nom) || s[:niveau] %></td>
+          <td class="<%= s[:resultat] == "gagne" ? "gagne" : "perdu" %>">
+            <%= s[:resultat] == "gagne" ? "Gagné" : "Perdu" %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p class="meta" style="margin-top:16px">Aucune partie enregistrée pour l'instant.</p>
+  <% end %>
 </div>
-<h2>Par niveau</h2>
-<ul class="stats-niveaux"><% niveaux.each do |code, niveau| %><li><%= niveau[:nom] %> : <%= @par_niveau[code] || 0 %> partie(s)</li><% end %></ul>
-<h2>Historique</h2>
-<% if @scores.empty? %><p class="vide">Aucune partie jouée pour l'instant.</p><% else %>
-  <div class="table-scroll"><table class="stats-table"><thead><tr><th>Date</th><th>Niveau</th><th>Mot</th><th>Erreurs</th><th>Résultat</th></tr></thead><tbody>
-  <% @scores.reverse.each do |s| %><tr class="<%= s[:resultat] %>"><td><%= s[:date] %></td><td><%= niveaux[s[:niveau]] ? niveaux[s[:niveau]][:nom] : s[:niveau] %></td><td><%= s[:mot] %></td><td><%= s[:erreurs] %></td><td><%= s[:resultat] == "gagne" ? "✅" : "❌" %></td></tr><% end %>
-  </tbody></table></div>
-<% end %>
-<p><a href="/">Retour à l'accueil</a></p>
+
+<nav>
+  <a href="/">Nouvelle partie</a>
+</nav>
