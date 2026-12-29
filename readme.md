@@ -8,8 +8,7 @@
 >
 > **This is a deliberate, acknowledged limitation of v1.** It will be
 > replaced later by a real dictionary with automatic difficulty
-> classification, **without touching the base version** (see
-> [Planned improvement (v2)](#planned-improvement-v2)).
+> classification
 >
 > Until then, the game works, but you will see the same words come back
 > quickly if you play several games in a row.
